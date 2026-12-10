@@ -3,6 +3,7 @@ package com.example.calculadoradeimcvesp;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -24,6 +25,12 @@ public class IMCApplication extends Application {
         cenaCalculo = new Scene(fxmlLoaderTelaCalculo.load());
         palco.setMaximized(true);
         palco.setTitle("Calculadora de IMC");
+        try {
+            Image imagem = new Image(getClass().getResourceAsStream("imagens/escala-de-peso.png"));
+            palco.getIcons().add(imagem);
+        } catch (NullPointerException npe) {
+            IO.println("Ícone não encontrado.");
+        }
         palco.setScene(cenaPrincipal);
         palco.show();
     }
